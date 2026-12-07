@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantillas para tu Instagram · Valeria Sarmiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --paper: #FBFAF7;
+    --muted: #3F3A36;
+    --line: rgba(10,10,10,.08);
+    --mark: #F5B5C9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(10,10,10,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,10,10,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    color: var(--ink);
+    font-family: Inter, sans-serif;
+    font-weight: 300;
+    padding-bottom: 56px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  nav {
+    width: 100%;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: rgba(251,250,247,.92);
+    backdrop-filter: blur(10px);
+  }
+  .logo { display: flex; align-items: baseline; gap: 8px; }
+  .logo b { font-family: Poppins, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.04em; }
+  .logo i { font-family: Caveat, cursive; font-style: normal; font-weight: 700; font-size: 28px; transform: rotate(-3deg); }
+  .menu { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 var(--mark);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-claro { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 4px 0 var(--mark); }
+  .pack-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 48px 20px; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .kick {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: Poppins, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: Poppins, sans-serif;
+    font-weight: 800;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: .92;
+    letter-spacing: -.045em;
+    margin: 0 0 16px;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 90%, transparent 90%);
+  }
+  .sub { max-width: 46ch; font-size: 17px; line-height: 1.7; color: var(--muted); margin: 0 0 22px; }
+  .beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .beneficios li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+  .beneficios li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mark); flex: none; }
+  .telefono {
+    justify-self: center;
+    width: 300px;
+    height: 600px;
+    border: 10px solid var(--ink);
+    border-radius: 44px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(10,10,10,.45);
+    padding-top: 34px;
+  }
+  .telefono::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    z-index: 2;
+  }
+  .pantalla {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    height: 100%;
+  }
+  .pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 32px; line-height: 1; display: block; }
+  .packs { display: grid; gap: 28px; margin-top: 56px; }
+  .pack {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 18px 40px -24px rgba(10,10,10,.35);
+    min-width: 0;
+  }
+  .pack-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .pack h2 { font-family: Poppins, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1.05; margin: 4px 0 8px; }
+  .price { font-family: Poppins, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.03em; }
+  .carrusel { position: relative; min-width: 0; }
+  .pista {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 4px 2px 10px;
+  }
+  .pista::-webkit-scrollbar { display: none; }
+  .pista img, .pista video {
+    flex: 0 0 auto;
+    height: 420px;
+    width: auto;
+    max-width: none;
+    scroll-snap-align: start;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 14px 28px -18px rgba(10,10,10,.5);
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .flechas { display: flex; gap: 10px; }
+  .flecha {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .flecha:hover { background: var(--paper); }
+  .puntos { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .puntos button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(10,10,10,.2);
+    cursor: pointer;
+    transition: width .2s ease, background .2s ease;
+  }
+  .puntos button.activo { width: 24px; background: var(--ink); }
+  .items { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .items li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .previas-gratis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .previas-gratis img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 0 14px 28px -18px rgba(10,10,10,.5);
+  }
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10,10,10,.55);
+    backdrop-filter: blur(4px);
+  }
+  [hidden] { display: none !important; }
+  .modal-caja {
+    position: relative;
+    width: min(460px, 100%);
+    background: #fff;
+    border-radius: 22px;
+    padding: 34px 30px 30px;
+    box-shadow: 0 30px 70px -20px rgba(10,10,10,.6);
+  }
+  .modal-caja h3 {
+    font-family: Poppins, sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    margin: 6px 0 12px;
+  }
+  .modal-caja p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .modal-caja form { display: grid; gap: 14px; }
+  .modal-caja .btn { width: 100%; }
+  .modal-cerrar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .modal-gracias { margin: 0; }
+  .campo { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); }
+  .campo b { color: var(--ink); font-weight: 600; }
+  .campo input {
+    font: inherit;
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .campo input:focus { outline: 2px solid var(--mark); outline-offset: 2px; }
+  .howto { margin: 22px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
+  .howto b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 900px) {
+    nav, .wrap { padding-left: 20px; padding-right: 20px; }
+    .menu { gap: 14px; }
+    .menu .back { display: none; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .pack { padding: 20px; }
+    .pack h2 { font-size: 26px; }
+    .pista img, .pista video { height: 320px; }
+    .pack-botones { width: 100%; }
+    .pack-botones .btn { width: 100%; }
+    .pack-head > .btn { width: 100%; }
+    .previas-gratis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pista { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="index.html"><b>valeria</b><i>sarmiento</i></a>
+    <div class="menu">
+      <a class="back" href="index.html#tambien">Volver a la web</a>
+      <a href="https://wa.me/573015541432" target="_blank" rel="noopener" class="btn">Escribir</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kick">Plantillas</div>
+        <h1>Plantillas para tu <em>Instagram.</em></h1>
+        <p class="sub">Diseños para el feed y las historias. Los abres en Canva, cambias los textos y publicas.</p>
+        <ul class="beneficios">
+          <li>Ahorra horas creando contenido</li>
+          <li>Mantén tu feed constante en temporada alta</li>
+          <li>Menos estrés, más publicaciones</li>
+        </ul>
+      </div>
+      <div class="telefono" aria-hidden="true">
+        <div class="pantalla">
+          <img src="assets/plantillas/navidad-vino-felicitacion.png" alt="">
+          <img src="assets/plantillas/navidad-vino-faltan-dias.png" alt="">
+          <img src="assets/plantillas/navidad-vino-cierre.png" alt="">
+          <img src="assets/plantillas/navidad-vino-regalos.png" alt="">
+          <img src="assets/plantillas/navidad-vino-reservas.png" alt="">
+          <img src="assets/plantillas/navidad-vino-pausa.png" alt="">
+          <img src="assets/plantillas/navidad-vino-gracias.png" alt="">
+          <img src="assets/plantillas/navidad-vino-prepara-caja.png" alt="">
+          <img src="assets/plantillas/navidad-vino-ultimos-pedidos.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <div class="packs">
+      <article class="pack">
+        <div class="pack-head">
+          <div>
+            <span class="hand">templates de temporada</span>
+            <h2>Compra tu kit de temporada</h2>
+            <div class="price">Navidad vino · 11 € / 12 USD</div>
+          </div>
+          <div class="pack-botones">
+            <button class="btn btn-claro" type="button" data-abrir-correo>Quiero mi prueba gratis</button>
+            <a class="btn" href="https://shop.beacons.ai/valeri.dev/d3a2d4c3-336c-458a-9ddf-857fa29e6953" target="_blank" rel="noopener">Quiero mi template</a>
+          </div>
+        </div>
+        <div class="carrusel" data-carrusel>
+          <div class="pista">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-felicitacion.png" alt="Navidad vino: que esta navidad sea cálida">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-faltan-dias.png" alt="Navidad vino: quedan 12 días">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-cierre.png" alt="Navidad vino: cerramos con gratitud">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-gracias.png" alt="Navidad vino: gracias de corazón">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-pausa.png" alt="Navidad vino: un rato para consentirte">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-prepara-caja.png" alt="Navidad vino: elige tu caja">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-regalos.png" alt="Navidad vino: regalos con historia">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-reservas.png" alt="Navidad vino: tu cupo para diciembre">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-ultimos-pedidos.png" alt="Navidad vino: últimos pedidos">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-emojis.png" alt="Emojis navideños a todo color">
+            <img loading="lazy" src="assets/plantillas/navidad-vino-emojis-tonos.png" alt="Emojis navideños en tonos vino">
+            <video muted autoplay loop playsinline preload="metadata" poster="assets/plantillas/navidad-vino-animada-calida-poster.png" aria-label="Navidad vino animada: que esta navidad sea cálida">
+              <source src="assets/plantillas/animadas/navidad-vino-calida-animada.mp4" type="video/mp4">
+            </video>
+            <video muted autoplay loop playsinline preload="metadata" poster="assets/plantillas/navidad-vino-animada-dias-poster.png" aria-label="Navidad vino animada: quedan 12 días">
+              <source src="assets/plantillas/animadas/navidad-vino-quedan-dias-animada.mp4" type="video/mp4">
+            </video>
+            <video muted autoplay loop playsinline preload="metadata" poster="assets/plantillas/navidad-vino-animada-caja-poster.png" aria-label="Navidad vino animada: elige tu caja">
+              <source src="assets/plantillas/animadas/navidad-vino-elige-caja-animada.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="controles">
+            <div class="flechas">
+              <button class="flecha" type="button" data-prev aria-label="Ver la anterior">‹</button>
+              <button class="flecha" type="button" data-next aria-label="Ver la siguiente">›</button>
+            </div>
+            <div class="puntos"></div>
+          </div>
+        </div>
+        <ul class="items">
+          <li>9 plantillas editables en Canva</li>
+          <li>6 publicaciones y 3 historias</li>
+          <li>20 emojis navideños ilustrados, en 2 versiones</li>
+          <li>3 historias animadas</li>
+          <li>Abre en Canva gratis (con cuenta gratuita)</li>
+        </ul>
+      </article>
+
+      <article class="pack" id="gratis">
+        <div class="pack-head">
+          <div>
+            <span class="hand">gratis</span>
+            <h2>Navidad vino gratis</h2>
+            <div class="price">4 plantillas para probar</div>
+          </div>
+          <button class="btn" type="button" data-abrir-correo>Descargar gratis</button>
+        </div>
+        <div class="previas-gratis">
+          <img loading="lazy" src="assets/plantillas/navidad-vino-felicitacion.png" alt="Gratis: que esta navidad sea cálida">
+          <img loading="lazy" src="assets/plantillas/navidad-vino-faltan-dias.png" alt="Gratis: quedan 12 días">
+          <img loading="lazy" src="assets/plantillas/navidad-vino-cierre.png" alt="Gratis: cerramos con gratitud">
+          <img loading="lazy" src="assets/plantillas/navidad-vino-ultimos-pedidos.png" alt="Gratis: últimos pedidos">
+        </div>
+      </article>
+    </div>
+
+    <p class="howto"><b>Cómo se usa:</b> en Canva elige «Crear diseño», luego «Importar archivo», sube el diseño y cambia los textos por los tuyos.</p>
+  </main>
+
+  <div class="modal" id="modal-correo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-caja">
+      <button class="modal-cerrar" type="button" data-cerrar-correo aria-label="Cerrar">×</button>
+      <span class="hand">gratis</span>
+      <h3 id="modal-titulo">Descarga tu pack gratis</h3>
+      <p id="modal-texto">Déjame tu correo y descargas las 4 plantillas de Navidad vino. También te aviso cuando salgan las novedades.</p>
+      <form id="formulario-gratis">
+        <label class="campo">
+          <span><b>Tu correo</b></span>
+          <input type="email" name="EMAIL" required placeholder="tu@correo.com" autocomplete="email">
+        </label>
+        <input type="hidden" name="locale" value="es">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="btn" type="submit">Descargar gratis</button>
+      </form>
+      <p class="modal-gracias" id="modal-gracias" hidden>¡Listo! Tu descarga ya empezó. Si no ves el archivo, revisa tu carpeta de descargas.</p>
+    </div>
+  </div>
+
+  <script>
+    const FORMULARIO_URL = "https://dffdca80.sibforms.com/serve/MUIFAH4KW747gEPRGI_36Qrt--s0wLFhvjw9QoOmL7QVAQkeAggpkw0U8oof6eILA7izd8YDe6DLdXPvaig6hEi9Cc3iNm6Qr0MKBcWEliFfMYBdeuGodzfMdxlwdXVwL0HxTbGssrrlGJQUiGUA50b1s3u9wl4ql_7w1wM36P7z4No7TBLzuc0gxAgjWqJBGqKiV_5LoROgVwTtUg==";
+    const ZIP_GRATIS = "assets/descargas/navidad-vino-gratis.zip";
+
+    const formulario = document.getElementById("formulario-gratis");
+    const modal = document.getElementById("modal-correo");
+    const textoModal = document.getElementById("modal-texto");
+    const gracias = document.getElementById("modal-gracias");
+    const campoCorreo = formulario.querySelector("input[name='EMAIL']");
+
+    const abrirModal = () => {
+      formulario.hidden = false;
+      textoModal.hidden = false;
+      gracias.hidden = true;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      campoCorreo.focus();
+    };
+
+    const cerrarModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    document.querySelectorAll("[data-abrir-correo]").forEach((boton) => boton.addEventListener("click", abrirModal));
+    document.querySelectorAll("[data-cerrar-correo]").forEach((boton) => boton.addEventListener("click", cerrarModal));
+    modal.addEventListener("click", (evento) => {
+      if (evento.target === modal) cerrarModal();
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && !modal.hidden) cerrarModal();
+    });
+
+    if (location.hash === "#gratis") abrirModal();
+
+    const descargarZip = () => {
+      const enlace = document.createElement("a");
+      enlace.href = ZIP_GRATIS;
+      enlace.download = "navidad-vino-gratis.zip";
+      document.body.append(enlace);
+      enlace.click();
+      enlace.remove();
+    };
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      if (FORMULARIO_URL) {
+        try {
+          await fetch(FORMULARIO_URL, { method: "POST", mode: "no-cors", body: new FormData(formulario) });
+        } catch (error) {
+          console.warn(error);
+        }
+      }
+      descargarZip();
+      formulario.hidden = true;
+      textoModal.hidden = true;
+      gracias.hidden = false;
+    });
+
+    document.querySelectorAll("[data-carrusel]").forEach((carrusel) => {
+      const pista = carrusel.querySelector(".pista");
+      const vistas = Array.from(pista.children);
+      const puntos = carrusel.querySelector(".puntos");
+
+      const desplazar = (direccion) => {
+        pista.scrollBy({ left: direccion * pista.clientWidth * 0.8, behavior: "smooth" });
+      };
+
+      vistas.forEach((vista, i) => {
+        const punto = document.createElement("button");
+        punto.type = "button";
+        punto.setAttribute("aria-label", `Ver la vista ${i + 1}`);
+        punto.addEventListener("click", () => pista.scrollTo({ left: vista.offsetLeft, behavior: "smooth" }));
+        puntos.append(punto);
+      });
+
+      const marcarActiva = () => {
+        const indice = vistas.reduce((mejor, vista, i) => (
+          Math.abs(vista.offsetLeft - pista.scrollLeft) < Math.abs(vistas[mejor].offsetLeft - pista.scrollLeft) ? i : mejor
+        ), 0);
+        Array.from(puntos.children).forEach((punto, i) => punto.classList.toggle("activo", i === indice));
+      };
+
+      carrusel.querySelector("[data-prev]").addEventListener("click", () => desplazar(-1));
+      carrusel.querySelector("[data-next]").addEventListener("click", () => desplazar(1));
+      pista.addEventListener("scroll", marcarActiva, { passive: true });
+      marcarActiva();
+    });
+  </script>
+</body>
+</html>
